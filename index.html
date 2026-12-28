@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Amor da Minha Vida</title>
+    <meta name="description" content="Um livrinho das nossas memórias.">
+    <meta name="theme-color" content="#fbf6ee">
+    <meta name="color-scheme" content="light">
+    <!-- Pede aos buscadores (Google etc.) para não listar o site -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+
+    <!-- Prévia ao compartilhar o link (WhatsApp, Instagram...). A imagem precisa de endereço completo: troque se o site mudar de lugar -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Para o amor da minha vida ❤">
+    <meta property="og:description" content="Um livrinho das nossas memórias.">
+    <meta property="og:image" content="https://damianrey.github.io/valentines_site/images/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap">
+    <link rel="stylesheet" href="css/style.css?v=18">
+
+    <script>
+        // Só esconde os elementos animados se o JavaScript estiver ativo
+        document.documentElement.classList.add('js');
+        // Guarda a linha do erro se o conteudo.js tiver erro de digitação, para o aviso na capa
+        window.addEventListener('error', (event) => {
+            if (event.filename && event.filename.includes('conteudo.js')) {
+                window.ERRO_CONTEUDO = `linha ${event.lineno}: ${event.message}`;
+            }
+        });
+    </script>
+    <script src="js/conteudo.js?v=18" defer></script>
+    <script src="js/app.js?v=18" defer></script>
+    <script src="js/brincadeiras.js?v=18" defer></script>
+    <script src="js/paginas.js?v=18" defer></script>
+</head>
+<body class="travado">
+    <div class="progresso" aria-hidden="true"><span></span></div>
+
+    <!-- Entrada: captcha e terminal (preenchidos pelo js/brincadeiras.js) -->
+    <div id="entrada" class="entrada" hidden>
+        <div id="entrada-captcha"></div>
+        <div id="entrada-terminal"></div>
+    </div>
+
+    <!-- Capa: envelope -->
+    <section id="capa" class="capa">
+        <p class="capa-para">Para</p>
+        <h1 id="capa-titulo" class="capa-titulo"></h1>
+
+        <button type="button" id="abrir" class="envelope" aria-label="Abrir o envelope">
+            <span class="envelope-carta"><span class="manuscrito">Abre</span></span>
+            <span class="envelope-corpo"></span>
+            <span class="envelope-aba"></span>
+            <span class="envelope-selo" aria-hidden="true">❤</span>
+        </button>
+
+        <p id="capa-sub" class="capa-sub manuscrito"></p>
+        <p class="capa-dica">toque no envelope</p>
+    </section>
+
+    <main id="livro" class="livro" tabindex="-1">
+        <p id="banner" class="banner manuscrito" role="status" hidden></p>
+
+        <!-- Player oficial do YouTube (js/app.js); só aparece se houver um link em musica.youtube -->
+        <section id="nossa-musica" class="nossa-musica" aria-label="Nossa música" hidden>
+            <div class="polaroid">
+                <div class="nossa-musica-video"><div id="youtube-player"></div></div>
+                <p id="nossa-musica-nome" class="manuscrito"></p>
+                <p id="nossa-musica-dica" class="nossa-musica-dica" role="status" hidden>toque no play para ouvir ▶</p>
+            </div>
+        </section>
+
+        <section class="capitulo" aria-labelledby="t-comeco">
+            <p class="capitulo-num reveal">Capítulo I</p>
+            <h2 id="t-comeco" class="reveal">Como tudo começou</h2>
+            <p id="comeco-data" class="data-grande manuscrito reveal"></p>
+            <p id="comeco-texto" class="texto reveal"></p>
+        </section>
+
+        <section id="cap-tempo" class="capitulo" aria-labelledby="t-tempo">
+            <p class="capitulo-num reveal">Capítulo II</p>
+            <h2 id="t-tempo" class="reveal">Nosso tempo</h2>
+            <p class="texto reveal">Estamos juntos há</p>
+            <div id="contador" class="contador reveal"></div>
+            <p id="proximo" class="proximo manuscrito reveal"></p>
+        </section>
+
+        <section id="termos" class="interludio" hidden></section>
+
+        <section id="cap-marcos" class="capitulo" aria-labelledby="t-linha">
+            <p class="capitulo-num reveal">Capítulo III</p>
+            <h2 id="t-linha" class="reveal">Nossa linha do tempo</h2>
+            <ol id="marcos" class="marcos"></ol>
+        </section>
+
+        <section id="cap-album" class="capitulo" aria-labelledby="t-album">
+            <p class="capitulo-num reveal">Capítulo IV</p>
+            <h2 id="t-album" class="reveal">Nosso álbum</h2>
+            <p class="dica reveal">toque numa foto para ampliar</p>
+            <div id="mosaico" class="mosaico"></div>
+        </section>
+
+        <section id="cap-motivos" class="capitulo" aria-labelledby="t-motivos">
+            <p class="capitulo-num reveal">Capítulo V</p>
+            <h2 id="t-motivos" class="reveal">Motivos pelos quais te amo</h2>
+            <button type="button" id="motivo" class="motivo reveal" aria-label="Ver um motivo">
+                <span class="motivo-interno">
+                    <span class="motivo-face motivo-frente">
+                        <span class="motivo-coracao" aria-hidden="true">❤</span>
+                        <span class="manuscrito">toque para ver um motivo</span>
+                    </span>
+                    <span id="motivo-texto" class="motivo-face motivo-verso"></span>
+                </span>
+            </button>
+            <p id="motivo-contagem" class="dica"></p>
+            <p id="motivo-status" class="so-leitor" role="status"></p>
+        </section>
+
+        <section id="pergunta" class="interludio" hidden></section>
+
+        <section id="cap-carta" class="capitulo" aria-labelledby="t-carta">
+            <p class="capitulo-num reveal">Capítulo VI</p>
+            <h2 id="t-carta" class="reveal">Uma carta pra você</h2>
+            <div class="papel reveal">
+                <div id="carta-texto" class="carta-texto"></div>
+                <p id="carta-assinatura" class="carta-assinatura"></p>
+            </div>
+
+            <button type="button" id="surpresa-btn" class="botao reveal" aria-expanded="false" aria-controls="surpresa"></button>
+            <figure id="surpresa" class="polaroid surpresa" hidden>
+                <img id="surpresa-img" alt="Foto surpresa" loading="lazy">
+            </figure>
+        </section>
+
+        <footer class="fim">
+            <p class="manuscrito">fim… por enquanto ❤</p>
+            <button type="button" id="rever-entrada" class="link-discreto" hidden>rever a entrada</button>
+        </footer>
+    </main>
+
+    <button type="button" id="musica-btn" class="musica" aria-pressed="false" aria-label="Tocar a nossa música" hidden>
+        <span class="musica-icone" aria-hidden="true">♪</span>
+        <span class="musica-barras" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Foto ampliada">
+        <p id="lightbox-contagem" class="lightbox-contagem" role="status"></p>
+        <button type="button" class="lightbox-fechar" aria-label="Fechar">×</button>
+        <button type="button" class="lightbox-seta anterior" aria-label="Foto anterior">‹</button>
+        <figure>
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-legenda" class="manuscrito"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-seta proxima" aria-label="Próxima foto">›</button>
+    </dialog>
+</body>
+</html>

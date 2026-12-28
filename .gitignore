@@ -1,0 +1,24 @@
+# Fotos em tamanho original: ficam só no seu computador
+fotos-originais/
+
+# JPGs antigos (o site usa as versões .webp); a prévia do link continua publicada
+images/*.jpg
+!images/preview.jpg
+
+# Configurações locais do editor e do Claude
+.vscode/
+.claude/
+
+# Specs e planos internos
+docs/
+
+# Fotos que não aparecem no site (apague a linha se passar a usar)
+images/1000077244.webp
+images/1000087050.webp
+
+# Arquivos gerados pelo Python
+__pycache__/
+
+# QR codes: ficam só no seu computador
+Untitled 1.png
+qr_code.png
