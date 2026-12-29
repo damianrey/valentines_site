@@ -89,12 +89,16 @@ Abra a pasta no VS Code e use a extensão **Live Server** (ou rode `python -m ht
   `const t = await import('/testes/roteiro-navegador.js'); await t.rodarFluxo(); await t.rodarFalhas();`
   Cada um devolve `ok: true` e a lista do que falhou, se algo falhar. `rodarFluxo` passa pela entrada inteira, então depois dele a entrada conta como vista.
 
-## 6. Publicar no GitHub Pages
-O endereço configurado é `https://damianrey.github.io/valentines_site/`, o mesmo do QR code `Untitled 1.png`.
-1. No GitHub, crie (ou abra) o repositório **`valentines_site`** na conta `damianrey`.
-2. Envie os arquivos do site usando git: o `.gitignore` deixa de fora as fotos originais, as fotos sem uso e as notas internas. Se preferir arrastar pela página do GitHub, o `.gitignore` **não vale**: envie só `index.html`, `css/`, `js/`, os `.webp` de `images/` e a `images/preview.jpg`.
-3. Em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)` e salve.
-4. Em alguns minutos o site fica no ar. Escaneie o QR code para conferir.
+## 6. Publicar mudanças
+O site está no ar em `https://damianrey.github.io/valentines_site/`, o mesmo endereço do QR code `Untitled 1.png`. Ele é publicado pelo GitHub Pages a partir da branch `main` do repositório `damianrey/valentines_site`.
+
+Depois de editar, aumente o `?v=` (seção 3b) e, no terminal, dentro da pasta do site, rode:
+```
+git add .
+git commit -m "Atualiza os textos"
+git push
+```
+Em um ou dois minutos a versão nova aparece. O `.gitignore` deixa de fora as fotos originais, as fotos sem uso e as notas internas. Não envie arquivos arrastando pela página do GitHub: ali o `.gitignore` não vale.
 
 **Privacidade:** no plano gratuito do GitHub, o repositório precisa ser público. Qualquer pessoa com o endereço vê as fotos e os textos. O site pede aos buscadores para não aparecer nos resultados, mas isso não é uma senha.
 

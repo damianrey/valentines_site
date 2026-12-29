@@ -380,12 +380,22 @@
     }
 
     // iPhone e alguns Androids não deixam o vídeo começar sozinho: depois de esperar um
-    // pouco, mostra o pedido para tocar no play (e roda "then"), se ela ainda não tocou
+    // pouco, mostra o pedido para tocar no play (e roda "then"), se ela ainda não tocou.
+    // Durante um anúncio o YouTube não diz que está tocando, mas o tempo anda: aí só espera
     function askForPlay(ms, then) {
         setTimeout(() => {
-            if (ytStarted || !musicReady || ytPlayer.getPlayerState() === window.YT.PlayerState.BUFFERING) return;
-            $('#nossa-musica-dica').hidden = false;
-            if (then) then();
+            if (ytStarted || !musicReady) return;
+            const before = ytPlayer.getCurrentTime();
+            setTimeout(() => {
+                if (ytStarted || !musicReady) return;
+                const loading = ytPlayer.getPlayerState() === window.YT.PlayerState.BUFFERING;
+                if (loading || ytPlayer.getCurrentTime() !== before) {
+                    askForPlay(2000);
+                    return;
+                }
+                $('#nossa-musica-dica').hidden = false;
+                if (then) then();
+            }, 800);
         }, ms);
     }
 
